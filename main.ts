@@ -55,7 +55,7 @@ function price(state: BarsState, symbol: string): number | null {
 
 function score(symbol: string, t: number): number {
   const c = closes.get(symbol);
-  if (!c || t < LB) return -1;
+  if (!c || t < LB || !(c[t - LB] > 0) || !(c[t] > 0)) return -1;
   const r = c[t] / c[t - LB] - 1;
   if (r < MINR) return -1;
   const r4 = c[t] / c[t - LB / 4] - 1;
